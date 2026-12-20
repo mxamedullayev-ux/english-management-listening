@@ -650,7 +650,7 @@ window.addEventListener("resize",moveThumb);
 $("q").addEventListener("input",render);
 
 /* ---------- statistics (GoatCounter: no cookies, no personal data) ---------- */
-var GC=""; /* GoatCounter code, e.g. "mem-listening" — counting is off while this is empty */
+var GC="mem-listening"; /* GoatCounter: mem-listening.goatcounter.com */
 function count(path){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:path,event:true})}catch(e){}}
 if(GC&&location.protocol==="https:"){var gs=document.createElement("script");gs.async=true;gs.src="https://gc.zgo.at/count.js";gs.setAttribute("data-goatcounter","https://"+GC+".goatcounter.com/count");document.body.appendChild(gs)}
 
