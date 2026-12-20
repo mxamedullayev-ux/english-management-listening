@@ -651,8 +651,8 @@ $("q").addEventListener("input",render);
 
 /* ---------- statistics (GoatCounter: no cookies, no personal data) ---------- */
 var GC="mem-listening"; /* GoatCounter: mem-listening.goatcounter.com */
-function count(path){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:path,event:true})}catch(e){}}
-if(GC&&location.protocol==="https:"){var gs=document.createElement("script");gs.async=true;gs.src="https://gc.zgo.at/count.js";gs.setAttribute("data-goatcounter","https://"+GC+".goatcounter.com/count");document.body.appendChild(gs)}
+var gcQ=[];function count(path){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:path,event:true});else if(GC&&gcQ.length<20)gcQ.push(path)}catch(e){}}
+if(GC&&location.protocol==="https:"){var gs=document.createElement("script");gs.async=true;gs.src="https://gc.zgo.at/count.js";gs.setAttribute("data-goatcounter","https://"+GC+".goatcounter.com/count");gs.onload=function(){var q=gcQ;gcQ=[];for(var i=0;i<q.length;i++)count(q[i])};document.body.appendChild(gs)}
 
 /* language + mode buttons */
 var lb=document.querySelectorAll(".langs button");for(var li=0;li<lb.length;li++)lb[li].onclick=function(){lang=this.getAttribute("data-l");sset("lang",lang);applyLang();render();if(openS>=0)openScript(openS);if(cur>=0)setIcon();count("lang/"+lang)};
