@@ -75,7 +75,11 @@ background:linear-gradient(140deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 32%
 .pill{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
 .pill svg{width:16px;height:16px;margin-right:8px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .lvl{color:#04231f;background:var(--teal);box-shadow:inset 0 1px 0 rgba(255,255,255,.6);margin-left:8px}
-.net{font-size:13px;font-weight:600;color:#ffd68a;margin-right:10px;white-space:nowrap}
+.langs{display:flex;padding:4px;border-radius:999px;margin-right:8px}
+.langs button{height:34px;min-width:40px;padding:0 8px;border-radius:999px;font-size:13px;font-weight:700;color:var(--mute)}
+.langs button[aria-pressed=true]{color:var(--ink);background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.modeB{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.modeB svg{width:19px;height:19px;fill:currentColor}
 </style>
 <div class="hexes" id="hexes" aria-hidden="true"></div>
 <div class="sky" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
@@ -86,6 +90,8 @@ background:linear-gradient(140deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 32%
       <svg class="logo" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 1l14 8v18l-14 8-14-8V9z" fill="url(#lgr)"/><g fill="#fff"><rect x="8.5" y="14" width="2.8" height="8" rx="1.4"/><rect x="13.3" y="10.5" width="2.8" height="15" rx="1.4"/><rect x="18.1" y="13" width="2.8" height="10" rx="1.4"/><rect x="22.9" y="15.5" width="2.8" height="5" rx="1.4"/></g></svg>
       <span>English for Management<small>Listening audio</small></span>
     </a>
+    <div class="langs lg" role="group" aria-label="Til / Язык / Language"><button data-l="uz" aria-pressed="true">UZ</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <button class="modeB lg" id="modeB" aria-label="Rejim"><svg viewBox="0 0 24 24" id="modeI"><path d="M21 13.2A8.5 8.5 0 1 1 10.8 3a6.6 6.6 0 0 0 10.2 10.2z"/></svg></button>
     <span class="pill lvl">B2</span>
   </div>
 </header>
@@ -132,16 +138,16 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
   <div class="wrap">
     <div>
       <span class="eyebrow lg"><i></i>Mastering English for Management</span>
-      <h1>Tinglang, tushuning, <em>gapiring.</em></h1>
-      <p class="lead">Kitobdagi listening mashqlari uchun audiolar va skriptlar. Unitni tanlang, tinglang, keyin skript bilan o‘zingizni tekshiring.</p>
+      <h1><span data-i="h1a">Tinglang, tushuning,</span> <em data-i="h1b">gapiring.</em></h1>
+      <p class="lead" data-i="lead">Kitobdagi listening mashqlari uchun audiolar va skriptlar. Unitni tanlang, tinglang, keyin skript bilan o‘zingizni tekshiring.</p>
       <div class="kpis">
-        <div class="kpi"><b>37</b><span>Introduction + 36 unit</span></div>
-        <div class="kpi"><b id="readyN">0</b><span>audio tayyor</span></div>
-        <div class="kpi"><b>37</b><span>skript</span></div>
+        <div class="kpi"><b>37</b><span data-i="k1">Introduction + 36 unit</span></div>
+        <div class="kpi"><b id="readyN">0</b><span data-i="k2">audio tayyor</span></div>
+        <div class="kpi"><b>37</b><span data-i="k3">skript</span></div>
       </div>
       <div class="acts">
         <button class="cta" id="cta"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><b id="ctaT">Tinglashni boshlash</b></button>
-        <button class="ghost lg" id="howB">Qanday ishlatiladi</button>
+        <button class="ghost lg" id="howB" data-i="how">Qanday ishlatiladi</button>
       </div>
     </div>
     <div class="dev lg" aria-hidden="true">
@@ -150,7 +156,7 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
       <div class="wave" id="wave"></div>
       <div class="dbar"><i></i></div>
       <div class="dtime"><span>1:24</span><span>3:42</span></div>
-      <div class="dlines lg"><b>Skript</b><span id="vL">…</span></div>
+      <div class="dlines lg"><b data-i="script">Skript</b><span id="vL">…</span></div>
     </div>
   </div>
 </section>
@@ -166,9 +172,9 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
 </style>
 <section class="steps pad" id="how">
   <ol class="wrap">
-    <li class="lg"><b>1</b><div><strong>Tinglang</strong><span>Avval skriptsiz, kitobdagi topshiriqqa qarab tinglang.</span></div></li>
-    <li class="lg"><b>2</b><div><strong>Tekshiring</strong><span>“Skript” tugmasini bosib, matn bilan qayta tinglang.</span></div></li>
-    <li class="lg"><b>3</b><div><strong>Bajaring</strong><span>Kitobdagi mashqni tugating. Sayt qayerda to‘xtaganingizni eslab qoladi.</span></div></li>
+    <li class="lg"><b>1</b><div><strong data-i="s1">Tinglang</strong><span data-i="s1t">Avval skriptsiz, kitobdagi topshiriqqa qarab tinglang.</span></div></li>
+    <li class="lg"><b>2</b><div><strong data-i="s2">Tekshiring</strong><span data-i="s2t">“Skript” tugmasini bosib, matn bilan qayta tinglang.</span></div></li>
+    <li class="lg"><b>3</b><div><strong data-i="s3">Bajaring</strong><span data-i="s3t">Kitobdagi mashqni tugating. Sayt qayerda to‘xtaganingizni eslab qoladi.</span></div></li>
   </ol>
 </section>
 
@@ -192,12 +198,12 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
 <section class="bar pad" id="units">
   <div class="wrap tools">
     <label class="search lg"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-      <input id="q" type="search" placeholder="Unit raqami yoki mavzu…" autocomplete="off" aria-label="Unit qidirish"></label>
+      <input id="q" type="search" placeholder="Unit raqami yoki mavzu…" autocomplete="off" aria-label="Unit qidirish" data-ip="search"></label>
     <div class="seg lg" role="group" aria-label="Filtr">
       <span class="thumb" id="thumb"></span>
-      <button id="fAll" aria-pressed="true">Hammasi<em>37</em></button>
-      <button id="fReady" aria-pressed="false">Audio bor<em id="cReady">0</em></button>
-      <button id="fGo" aria-pressed="false">Davom etish<em id="cGo">0</em></button>
+      <button id="fAll" aria-pressed="true"><span data-i="fAll">Hammasi</span><em>37</em></button>
+      <button id="fReady" aria-pressed="false"><span data-i="fReady">Audio bor</span><em id="cReady">0</em></button>
+      <button id="fGo" aria-pressed="false"><span data-i="fGo">Davom etish</span><em id="cGo">0</em></button>
     </div>
   </div>
 </section>
@@ -246,7 +252,7 @@ h2{font-size:15px;font-weight:700;color:var(--mute);margin:28px 0 12px}
     <p class="empty" id="empty" hidden>Hech narsa topilmadi.</p>
   </div>
 </main>
-<footer class="foot pad"><div class="wrap lg"><b>Mastering English for Management</b> · Xorunova Sabokhat · Kamoliddin Behzod nomidagi Milliy rassomlik va dizayn instituti · Toshkent 2026</div></footer>
+<footer class="foot pad"><div class="wrap lg"><b>Mastering English for Management</b> · Xorunova Sabokhat · <span data-i="inst">Kamoliddin Behzod nomidagi Milliy rassomlik va dizayn instituti · Toshkent 2026</span></div></footer>
 
 <style>
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:9;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));-webkit-transform:translateZ(0);transform:translateZ(0)}
@@ -280,20 +286,20 @@ h2{font-size:15px;font-weight:700;color:var(--mute);margin:28px 0 12px}
       <div class="pinfo"><div class="cover"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H5v-1a7 7 0 0 1 14 0v1h-2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1a3 3 0 0 0 3-3v-6a9 9 0 0 0-9-9z"/></svg></div>
         <div><b id="pT">—</b><span id="pS"></span></div></div>
       <div class="ctr">
-        <button class="ic sk" id="back" aria-label="10 soniya orqaga"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16" font-size="6.5" text-anchor="middle" font-family="Arial" font-weight="700">10</text></svg></button>
+        <button class="ic sk" id="back" aria-label="10 soniya orqaga" data-ia="back"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16" font-size="6.5" text-anchor="middle" font-family="Arial" font-weight="700">10</text></svg></button>
         <button class="big" id="pp" aria-label="Ijro etish"><svg viewBox="0 0 24 24"><path id="ppI" d="M8 5v14l11-7z"/></svg></button>
-        <button class="ic sk" id="fwd" aria-label="10 soniya oldinga"><svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="16" font-size="6.5" text-anchor="middle" font-family="Arial" font-weight="700">10</text></svg></button>
+        <button class="ic sk" id="fwd" aria-label="10 soniya oldinga" data-ia="fwd"><svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="16" font-size="6.5" text-anchor="middle" font-family="Arial" font-weight="700">10</text></svg></button>
       </div>
-      <div class="right"><span><span id="cur">0:00</span> / <span id="dur">0:00</span></span><button class="mini" id="pScript">Skript</button><button class="mini" id="sp" aria-label="Tezlik">1×</button></div>
+      <div class="right"><span><span id="cur">0:00</span> / <span id="dur">0:00</span></span><button class="mini" id="pScript" data-i="script">Skript</button><button class="mini" id="sp" aria-label="Tezlik" data-ia="speed">1×</button></div>
     </div>
-    <div class="seek"><input id="bar" type="range" min="0" max="0" step="0.1" value="0" aria-label="Audio joyi"></div>
+    <div class="seek"><input id="bar" type="range" min="0" max="0" step="0.1" value="0" aria-label="Audio joyi" data-ia="seek"></div>
     <p class="msg" id="msg" hidden></p>
   </div>
 </div>
 
 <style>
-.veil{position:fixed;inset:0;z-index:20;background:rgba(3,7,18,.55);display:flex;align-items:flex-end;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(5vw,16px) 0}
-.sheet{width:100%;max-width:780px;max-height:86vh;display:flex;flex-direction:column;border-radius:30px 30px 0 0;background:linear-gradient(160deg,rgba(40,56,96,.9),rgba(14,22,44,.94));overflow:hidden}
+.veil{position:fixed;inset:0;z-index:20;background:rgba(3,10,24,.62);display:flex;align-items:flex-end;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(5vw,16px) 0}
+.sheet{width:100%;max-width:780px;max-height:86vh;display:flex;flex-direction:column;border-radius:30px 30px 0 0;background:linear-gradient(160deg,#28466f,#14294a 60%,#0f203d)!important;overflow:hidden}
 @media(prefers-reduced-motion:no-preference){.sheet{-webkit-animation:up .35s cubic-bezier(.2,1,.3,1);animation:up .35s cubic-bezier(.2,1,.3,1)}}
 @-webkit-keyframes up{from{-webkit-transform:translateY(40px);opacity:0}}@keyframes up{from{transform:translateY(40px);opacity:0}}
 .grab{width:44px;height:5px;border-radius:5px;background:rgba(255,255,255,.3);margin:10px auto 0}
@@ -308,16 +314,21 @@ h2{font-size:15px;font-weight:700;color:var(--mute);margin:28px 0 12px}
 .sclose{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);margin-left:8px}
 .sclose svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .steps2 li{margin-bottom:10px}
+.sbody .sn{border-radius:6px;padding:1px 2px;margin:0 -2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sbody.live .sn{cursor:pointer}
+.sbody.live .sn:hover{background:rgba(255,255,255,.08)}
+.sbody .sn.now{background:rgba(51,224,210,.28);box-shadow:0 0 0 2px rgba(51,224,210,.28)}
+@media(prefers-reduced-motion:no-preference){.sbody .sn{-webkit-transition:background .25s;transition:background .25s}}
 </style>
 <div class="veil" id="veil" hidden>
   <div class="sheet lg" role="dialog" aria-modal="true" aria-labelledby="sT" tabindex="-1" id="sheet">
     <div class="grab"></div>
     <div class="shead">
       <div><small id="sU"></small><b id="sT"></b></div>
-      <button class="mini" id="fsD" aria-label="Kichikroq matn">A−</button>
-      <button class="mini" id="fsU" aria-label="Kattaroq matn">A+</button>
+      <button class="mini" id="fsD" aria-label="Kichikroq matn" data-ia="smaller">A−</button>
+      <button class="mini" id="fsU" aria-label="Kattaroq matn" data-ia="bigger">A+</button>
       <button class="mini" id="sPlay" hidden>Tinglash</button>
-      <button class="sclose" id="sX" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="sclose" id="sX" aria-label="Yopish" data-ia="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="sbody" id="sB"></div>
   </div>
@@ -326,7 +337,7 @@ h2{font-size:15px;font-weight:700;color:var(--mute);margin:28px 0 12px}
 <style>
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.dev{max-width:540px}.steps ol{grid-template-columns:1fr}}
 @media(max-width:640px){
-.nav{height:58px}.brand small{display:none}.brand{font-size:14px}
+.nav{height:58px}.lvl{display:none}.langs{margin-right:6px}.langs button{min-width:34px;padding:0 6px}.brand>span{display:none}.brand small{display:none}.brand{font-size:14px}
 .lead{font-size:16px}.kpi{padding-right:14px}.kpi+.kpi{padding-left:14px}.kpi b{font-size:24px}.kpi span{font-size:13px}
 .dev{display:none}.hero{padding-bottom:16px}.acts>.cta{flex:1}
 .seg{width:100%}.seg button{flex:1;padding:0 6px}.seg em{display:none}
@@ -338,6 +349,49 @@ h2{font-size:15px;font-weight:700;color:var(--mute);margin:28px 0 12px}
 .veil{padding:0}.sheet{max-height:90vh}.shead{flex-wrap:wrap;padding:12px 16px}.shead div{flex:1 1 100%;margin-bottom:10px}.shead .sclose{margin-left:auto}.sbody{padding:16px 20px calc(28px + env(safe-area-inset-bottom,0px))}}
 </style>
 
+<style>
+/* light mode */
+:root[data-mode=light]{color-scheme:light;--ink:#0b1f3a;--mute:#4a5d78;--dim:#6b7d96;
+--g-fill:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.5) 55%,rgba(255,255,255,.66));
+--g-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(11,31,58,.05),0 14px 36px -16px rgba(20,50,90,.35)}
+[data-mode=light],[data-mode=light] body{background:#e6eff9}
+[data-mode=light] .sky{background:linear-gradient(165deg,#f6faff 0%,#e7f0fa 45%,#d5e5f5 100%)}
+[data-mode=light] .sky i{opacity:.55}
+[data-mode=light] .lg::after{background:linear-gradient(140deg,rgba(255,255,255,1),rgba(255,255,255,.4) 32%,rgba(11,31,58,.06) 60%,rgba(255,255,255,.8))}
+[data-mode=light] .eyebrow,[data-mode=light] .dlines{color:var(--ink)}
+[data-mode=light] .dlines mark{color:var(--ink)}
+[data-mode=light] .kpi+.kpi{border-left-color:rgba(11,31,58,.14)}
+[data-mode=light] .cta{background:#0b1f3a;color:#fff;box-shadow:0 10px 26px -10px rgba(11,31,58,.6)}
+[data-mode=light] .cta span{background:#fff}
+[data-mode=light] .wave i{background:rgba(11,31,58,.14)}
+[data-mode=light] .wave i.on{background:linear-gradient(180deg,#1fb5a9,#6f5ce6)}
+[data-mode=light] .dbar,[data-mode=light] .prog{background:rgba(11,31,58,.1)}
+[data-mode=light] .steps li b,[data-mode=light] .chip,[data-mode=light] .sbtn,[data-mode=light] .mini,[data-mode=light] .tip,[data-mode=light] .sclose{background:rgba(11,31,58,.07);box-shadow:none}
+[data-mode=light] .sbtn:hover,[data-mode=light] .ic:hover{background:rgba(11,31,58,.12)}
+[data-mode=light] .steps li:nth-child(1) b,[data-mode=light] .chip.ok{color:#0b7d74}
+[data-mode=light] .chip.ok{background:rgba(31,181,169,.14)}
+[data-mode=light] .chip.done{color:#5341cc;background:rgba(111,92,230,.13)}
+[data-mode=light] .num{-webkit-text-stroke-color:rgba(11,31,58,.3)}
+[data-mode=light] .thumb,[data-mode=light] .langs button[aria-pressed=true]{background:#fff;box-shadow:0 4px 12px -4px rgba(11,31,58,.3)}
+[data-mode=light] .pb,[data-mode=light] .big{background:#0b1f3a;color:#fff}
+[data-mode=light] .pb svg{fill:#fff}
+[data-mode=light] .pb:disabled{background:rgba(11,31,58,.07)}
+[data-mode=light] .pb:disabled svg{fill:var(--dim)}
+[data-mode=light] .ic{color:var(--ink)}
+[data-mode=light] .seek input::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--teal),var(--violet) var(--p,0%),rgba(11,31,58,.14) var(--p,0%))}
+[data-mode=light] .seek input::-moz-range-track{background:rgba(11,31,58,.14)}
+[data-mode=light] .seek input::-webkit-slider-thumb{box-shadow:0 1px 4px rgba(11,31,58,.5)}
+[data-mode=light] .msg{color:#9a5b00}
+[data-mode=light] .veil{background:rgba(20,40,70,.3)}
+[data-mode=light] .sheet{background:linear-gradient(160deg,#ffffff,#eef4fb)!important}
+[data-mode=light] .grab{background:rgba(11,31,58,.2)}
+[data-mode=light] .shead{border-bottom-color:rgba(11,31,58,.1)}
+[data-mode=light] .sbody{color:#1a2c47}
+[data-mode=light] .sbody.live .sn:hover{background:rgba(11,31,58,.06)}
+[data-mode=light] .sbody .sn.now{background:rgba(31,181,169,.2);box-shadow:0 0 0 2px rgba(31,181,169,.2)}
+[data-mode=light] .u.on{background:linear-gradient(140deg,rgba(51,224,210,.28),rgba(143,125,255,.16) 60%,rgba(255,255,255,.6))}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){[data-mode=light] .blur{background:rgba(255,255,255,.95)}}
+</style>
 <script>
 (function(){
 /* Audio files: add an entry when a recording is uploaded, e.g. 5:{f:"audio/unit05.mp3",d:142} */
@@ -381,12 +435,7 @@ var U=[
 ["Unit 34","Performance","Annual Performance Evaluations"],
 ["Unit 35","Career Breaks","Returning After a Career Break"],
 ["Unit 36","Describe a Good Service You Received","A Good Service I Received"]];
-/* background: hexagon pattern drawn once into a tile, like the book cover */
-(function(){try{var c=document.createElement("canvas"),w=56,h=97,r=window.devicePixelRatio>1?2:1;c.width=w*r;c.height=h*r;var x=c.getContext("2d");x.scale(r,r);
-  x.strokeStyle="rgba(255,255,255,.07)";x.lineWidth=1;x.beginPath();x.moveTo(28,0);x.lineTo(56,16);x.lineTo(56,48);x.lineTo(28,64);x.lineTo(0,48);x.lineTo(0,16);x.closePath();
-  x.moveTo(28,64);x.lineTo(28,97);x.moveTo(0,48);x.lineTo(-28,64);x.moveTo(56,48);x.lineTo(84,64);x.stroke();
-  var hx=document.getElementById("hexes");hx.style.backgroundImage="url("+c.toDataURL("image/png")+")";hx.style.backgroundSize=(w*1.4)+"px "+(h*1.4)+"px"}catch(e){}})();
-var G=[["Boshlanish",0,0],["1–12 unit",1,12],["13–24 unit",13,24],["25–36 unit",25,36]];
+var G=[["g0",0,0],["gu",1,12],["gu",13,24],["gu",25,36]];
 var S=[];
 
 function $(id){return document.getElementById(id)}
@@ -398,8 +447,60 @@ var au=new Audio();au.preload="none";
 var bar=$("bar"),cur=-1,mode="all",speeds=[0.75,1,1.25,1.5],spI=1,drag=false,last=0,openS=-1,lastFocus=null;
 var ids=[];for(var k in AUDIO)if(AUDIO.hasOwnProperty(k))ids.push(+k);ids.sort(function(a,b){return a-b});
 $("readyN").textContent=ids.length;$("cReady").textContent=ids.length;
-$("note").textContent=ids.length===0?"Audiolar tez orada qo‘shiladi. Skriptlarni hozirdan o‘qish mumkin.":ids.length<37?"Ba’zi unitlarning audiosi hali qo‘shilmagan. Ularning skriptini o‘qish mumkin.":"";
-$("note").hidden=ids.length===37;
+/* ---------- languages ---------- */
+var L={
+uz:{h1a:"Tinglang, tushuning,",h1b:"gapiring.",lead:"Kitobdagi listening mashqlari uchun audiolar va skriptlar. Unitni tanlang, tinglang, keyin skript bilan o‘zingizni tekshiring.",
+k1:"Introduction + 36 unit",k2:"audio tayyor",k3:"skript",how:"Qanday ishlatiladi",script:"Skript",
+s1:"Tinglang",s1t:"Avval skriptsiz, kitobdagi topshiriqqa qarab tinglang.",s2:"Tekshiring",s2t:"“Skript” tugmasini bosib, matn bilan qayta tinglang.",s3:"Bajaring",s3t:"Kitobdagi mashqni tugating. Sayt qayerda to‘xtaganingizni eslab qoladi.",
+search:"Unit raqami yoki mavzu…",fAll:"Hammasi",fReady:"Audio bor",fGo:"Davom etish",inst:"Kamoliddin Behzod nomidagi Milliy rassomlik va dizayn instituti · Toshkent 2026",
+g0:"Boshlanish",gu:"{a}–{b} unit",note0:"Audiolar tez orada qo‘shiladi. Skriptlarni hozirdan o‘qish mumkin.",noteSome:"Ba’zi unitlarning audiosi hali qo‘shilmagan. Ularning skriptini o‘qish mumkin.",
+empty:"Hech narsa topilmadi.",emptyGo:"Hali boshlangan audio yo‘q.",soon:"Tez orada",done:"Tinglangan",ready:"Audio bor",
+ctaStart:"Tinglashni boshlash",ctaListen:"Tinglash: ",ctaGo:"Davom etish: ",ctaNone:"Audiolar tez orada",listen:"Tinglash",pause:"To‘xtatish",play:"Ijro etish",
+tip:"Maslahat: avval skriptsiz tinglang, keyin matn bilan tekshiring.",tipLive:"Gapni bossangiz, audio o‘sha joydan boshlanadi. Eshitilayotgan gap ajratib ko‘rsatiladi.",loadingScript:"Skript yuklanmoqda…",
+loading:"Yuklanmoqda…",err:"Audio yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.",back:"10 soniya orqaga",fwd:"10 soniya oldinga",speed:"Tezlik",seek:"Audio joyi",smaller:"Kichikroq matn",bigger:"Kattaroq matn",close:"Yopish",
+scriptOf:"{u} skripti",dark:"Qorong‘i rejim",light:"Yorug‘ rejim",searchL:"Unit qidirish"},
+ru:{h1a:"Слушайте, понимайте,",h1b:"говорите.",lead:"Аудио и скрипты к заданиям listening из учебника. Выберите юнит, послушайте, затем проверьте себя по скрипту.",
+k1:"Introduction + 36 юнитов",k2:"аудио готово",k3:"скриптов",how:"Как пользоваться",script:"Скрипт",
+s1:"Слушайте",s1t:"Сначала слушайте без скрипта, ориентируясь на задание в учебнике.",s2:"Проверьте",s2t:"Нажмите «Скрипт» и послушайте ещё раз с текстом.",s3:"Выполните",s3t:"Закончите упражнение в учебнике. Сайт запомнит, где вы остановились.",
+search:"Номер юнита или тема…",fAll:"Все",fReady:"Есть аудио",fGo:"Продолжить",inst:"Национальный институт художеств и дизайна имени Камолиддина Бехзода · Ташкент 2026",
+g0:"Начало",gu:"Юниты {a}–{b}",note0:"Аудио скоро появятся. Скрипты уже можно читать.",noteSome:"Для некоторых юнитов аудио ещё нет. Их скрипты можно читать.",
+empty:"Ничего не найдено.",emptyGo:"Вы ещё не начали ни одно аудио.",soon:"Скоро",done:"Прослушано",ready:"Есть аудио",
+ctaStart:"Начать слушать",ctaListen:"Слушать: ",ctaGo:"Продолжить: ",ctaNone:"Аудио скоро",listen:"Слушать",pause:"Пауза",play:"Воспроизвести",
+tip:"Совет: сначала слушайте без скрипта, затем проверьте себя по тексту.",tipLive:"Нажмите на предложение — аудио начнётся с этого места. Звучащее предложение подсвечивается.",loadingScript:"Скрипт загружается…",
+loading:"Загрузка…",err:"Аудио не загрузилось. Проверьте интернет и попробуйте снова.",back:"Назад на 10 секунд",fwd:"Вперёд на 10 секунд",speed:"Скорость",seek:"Позиция аудио",smaller:"Мельче",bigger:"Крупнее",close:"Закрыть",
+scriptOf:"Скрипт: {u}",dark:"Тёмная тема",light:"Светлая тема",searchL:"Поиск юнита"},
+en:{h1a:"Listen, understand,",h1b:"speak.",lead:"Audio and audioscripts for the listening tasks in the coursebook. Choose a unit, listen, then check yourself with the script.",
+k1:"Introduction + 36 units",k2:"audio ready",k3:"scripts",how:"How it works",script:"Script",
+s1:"Listen",s1t:"First listen without the script, following the task in the book.",s2:"Check",s2t:"Tap “Script” and listen again with the text.",s3:"Complete",s3t:"Finish the exercise in the book. The site remembers where you stopped.",
+search:"Unit number or topic…",fAll:"All",fReady:"With audio",fGo:"In progress",inst:"Kamoliddin Behzod National Institute of Fine Arts and Design · Tashkent 2026",
+g0:"Start",gu:"Units {a}–{b}",note0:"Audio is coming soon. You can already read the scripts.",noteSome:"Some units don’t have audio yet. You can read their scripts.",
+empty:"Nothing found.",emptyGo:"You haven’t started any audio yet.",soon:"Coming soon",done:"Listened",ready:"Audio",
+ctaStart:"Start listening",ctaListen:"Listen: ",ctaGo:"Continue: ",ctaNone:"Audio coming soon",listen:"Listen",pause:"Pause",play:"Play",
+tip:"Tip: listen without the script first, then check yourself with the text.",tipLive:"Tap a sentence to play from there. The sentence you hear is highlighted.",loadingScript:"Loading the script…",
+loading:"Loading…",err:"The audio didn’t load. Check your internet and try again.",back:"Back 10 seconds",fwd:"Forward 10 seconds",speed:"Speed",seek:"Audio position",smaller:"Smaller text",bigger:"Larger text",close:"Close",
+scriptOf:"{u} script",dark:"Dark mode",light:"Light mode",searchL:"Search units"}};
+var lang=sget("lang");if(!L[lang])lang="uz";
+function T(k){return (L[lang]&&L[lang][k])||L.uz[k]||k}
+function applyLang(){document.documentElement.lang=lang;
+  var a=document.querySelectorAll("[data-i]");for(var i=0;i<a.length;i++)a[i].textContent=T(a[i].getAttribute("data-i"));
+  a=document.querySelectorAll("[data-ia]");for(i=0;i<a.length;i++)a[i].setAttribute("aria-label",T(a[i].getAttribute("data-ia")));
+  $("q").placeholder=T("search");$("q").setAttribute("aria-label",T("searchL"));
+  a=document.querySelectorAll(".langs button");for(i=0;i<a.length;i++)a[i].setAttribute("aria-pressed",a[i].getAttribute("data-l")===lang);
+  setNote();setMode(mode2,true);moveThumb()}
+function setNote(){$("note").textContent=ids.length===0?T("note0"):ids.length<37?T("noteSome"):"";$("note").hidden=ids.length===37}
+
+/* ---------- light / dark ---------- */
+var mode2=sget("mode")==="light"?"light":"dark";
+function drawHex(){try{var c=document.createElement("canvas"),w=56,h=97,r=window.devicePixelRatio>1?2:1;c.width=w*r;c.height=h*r;var x=c.getContext("2d");x.scale(r,r);
+  x.strokeStyle=mode2==="light"?"rgba(11,31,58,.07)":"rgba(255,255,255,.07)";x.lineWidth=1;x.beginPath();x.moveTo(28,0);x.lineTo(56,16);x.lineTo(56,48);x.lineTo(28,64);x.lineTo(0,48);x.lineTo(0,16);x.closePath();
+  x.moveTo(28,64);x.lineTo(28,97);x.moveTo(0,48);x.lineTo(-28,64);x.moveTo(56,48);x.lineTo(84,64);x.stroke();
+  var hx=$("hexes");hx.style.backgroundImage="url("+c.toDataURL("image/png")+")";hx.style.backgroundSize=(w*1.4)+"px "+(h*1.4)+"px"}catch(e){}}
+function setMode(m,quiet){mode2=m;if(m==="light")document.documentElement.setAttribute("data-mode","light");else document.documentElement.removeAttribute("data-mode");
+  var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",m==="light"?"#e7f0fa":"#1d4677");
+  $("modeI").innerHTML=m==="light"?'<path d="M21 13.2A8.5 8.5 0 1 1 10.8 3a6.6 6.6 0 0 0 10.2 10.2z"/>':'<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+  $("modeB").setAttribute("aria-label",m==="light"?T("dark"):T("light"));
+  if(!quiet){sset("mode",m);drawHex()}}
+
 
 /* refraction: Chromium on a computer only (other browsers keep the plain glass) */
 try{if(window.chrome&&!/Android|Mobile/i.test(navigator.userAgent)&&window.matchMedia("(pointer:fine)").matches&&!window.matchMedia("(prefers-reduced-transparency:reduce)").matches)document.documentElement.className+=" refract"}catch(e){}
@@ -414,14 +515,14 @@ function inProg(i){return !!AUDIO[i]&&pos(i)>3&&!isDone(i)}
 
 var playI='<path class="pl" d="M8 5v14l11-7z"/>',pauseI='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
 function card(i){var u=U[i],a=AUDIO[i],on=i===cur,pl=on&&!au.paused,p=pct(i),d=len(i),c="";
-  if(!a)c='<span class="chip">Tez orada</span>';
-  else{c+=isDone(i)?'<span class="chip done">Tinglangan</span>':p>1?'<span class="chip ok">'+Math.round(p)+'%</span>':'<span class="chip ok">Audio bor</span>'}
+  if(!a)c='<span class="chip">'+T("soon")+'</span>';
+  else{c+=isDone(i)?'<span class="chip done">'+T("done")+'</span>':p>1?'<span class="chip ok">'+Math.round(p)+'%</span>':'<span class="chip ok">'+T("ready")+'</span>'}
   return '<li><div class="u lg'+(a?" ready":" off")+(on?" on":"")+'" data-i="'+i+'" id="unit-card-'+i+'">'+
   '<div class="row"><span class="num" aria-hidden="true">'+(i===0?"IN":(i<10?"0":"")+i)+'</span><span class="chips">'+c+'</span></div>'+
   '<div class="h">'+esc(u[1])+'</div><div class="s">'+esc(u[0])+(u[2]?" · "+esc(u[2]):"")+'</div>'+
   '<div class="ft"><span class="prog"><i style="width:'+(isDone(i)?100:p)+'%"></i></span>'+(d?'<span class="dur">'+fmt(d)+'</span>':"")+
-  '<button class="sbtn" data-s="'+i+'" aria-label="'+esc(u[0])+' skripti">Skript</button>'+
-  '<button class="pb" data-p="'+i+'"'+(a?"":" disabled")+' aria-label="'+esc(u[0]+(a?(pl?" — to‘xtatish":" — tinglash"):" — audio tez orada"))+'"><svg viewBox="0 0 24 24">'+(pl?pauseI:playI)+'</svg></button></div></div></li>'}
+  '<button class="sbtn" data-s="'+i+'" aria-label="'+esc(T("scriptOf").replace("{u}",u[0]))+'">'+T("script")+'</button>'+
+  '<button class="pb" data-p="'+i+'"'+(a?"":" disabled")+' aria-label="'+esc(u[0]+" — "+(a?(pl?T("pause"):T("listen")):T("soon")))+'"><svg viewBox="0 0 24 24">'+(pl?pauseI:playI)+'</svg></button></div></div></li>'}
 
 function render(){
   var q=$("q").value.replace(/^\s+|\s+$/g,"").toLowerCase(),out="",total=0,go=0;
@@ -433,9 +534,9 @@ function render(){
       if(mode==="go"&&!inProg(i))continue;
       if(q&&(U[i].join(" ")+" "+i+" "+(S[i]||[]).join(" ")).toLowerCase().indexOf(q)<0)continue;
       html+=card(i);n++}
-    if(n){out+='<h2>'+G[g][0]+'</h2><ul class="grid">'+html+'</ul>';total+=n}}
+    if(n){out+='<h2>'+esc(T(G[g][0]).replace("{a}",G[g][1]).replace("{b}",G[g][2]))+'</h2><ul class="grid">'+html+'</ul>';total+=n}}
   $("groups").innerHTML=out;$("empty").hidden=total>0;
-  $("empty").textContent=mode==="go"?"Hali boshlangan audio yo‘q.":"Hech narsa topilmadi.";
+  $("empty").textContent=mode==="go"?T("emptyGo"):T("empty");
   hero();
 }
 function nextTarget(){for(var i=0;i<U.length;i++)if(inProg(i))return i;for(i=0;i<ids.length;i++)if(!isDone(ids[i]))return ids[i];return ids.length?ids[0]:-1}
@@ -443,12 +544,12 @@ function hero(){var t=nextTarget(),c=$("cta"),v=t<0?7:t;
   $("vT").textContent=U[v][0]+" · "+U[v][1];$("vS").textContent=U[v][2]||"Listening";
   var first=(S[v]&&S[v][0])||"",cut=first.split(" ").slice(0,22).join(" ");
   var w=cut.split(" ");$("vL").innerHTML=esc(w.slice(0,6).join(" "))+' <mark>'+esc(w.slice(6,12).join(" "))+'</mark> '+esc(w.slice(12).join(" "))+"…";
-  if(t<0){c.setAttribute("aria-disabled","true");$("ctaT").textContent="Audiolar tez orada";return}
-  c.removeAttribute("aria-disabled");$("ctaT").textContent=(inProg(t)?"Davom etish: ":"Tinglash: ")+U[t][0]}
+  if(t<0){c.setAttribute("aria-disabled","true");$("ctaT").textContent=T("ctaNone");return}
+  c.removeAttribute("aria-disabled");$("ctaT").textContent=(inProg(t)?T("ctaGo"):T("ctaListen"))+U[t][0]}
 
-function setIcon(){var p=!au.paused;$("ppI").setAttribute("d",p?"M7 5h4v14H7zM13 5h4v14h-4z":"M8 5v14l11-7z");$("pp").setAttribute("aria-label",p?"To‘xtatish":"Ijro etish");
+function setIcon(){var p=!au.paused;$("ppI").setAttribute("d",p?"M7 5h4v14H7zM13 5h4v14h-4z":"M8 5v14l11-7z");$("pp").setAttribute("aria-label",p?T("pause"):T("play"));
   var b=document.querySelector('.pb[data-p="'+cur+'"]');if(b)b.querySelector("svg").innerHTML=p?pauseI:playI;
-  $("sPlay").textContent=(openS===cur&&p)?"To‘xtatish":"Tinglash"}
+  $("sPlay").textContent=(openS===cur&&p)?T("pause"):T("listen")}
 function tryPlay(){var p=au.play();if(p&&p.catch)p.catch(function(){})}
 function toggle(){if(cur<0)return;if(au.paused)tryPlay();else au.pause()}
 function select(i,autoplay){
@@ -465,17 +566,33 @@ function select(i,autoplay){
     if("mediaSession" in navigator&&window.MediaMetadata){try{navigator.mediaSession.metadata=new MediaMetadata({title:U[i][0]+": "+U[i][1],artist:"Mastering English for Management",album:"Listening"})}catch(e){}}
     render();
   }
-  if(autoplay)tryPlay();
+  if(autoplay){tryPlay();count("play/unit-"+i)}
 }
 
-/* script sheet */
+/* script sheet: sentences follow the audio */
+var TIMES={}; /* exact start time (seconds) of each sentence, added for a unit once its audio is in */
+var sentIdx=-1,userScroll=0;
+function splitS(p){var re=/[.!?]+["”’)]*\s+(?=[A-Z“"‘(])/g,o=[],a=0,m;while((m=re.exec(p))){var e=m.index+m[0].length;o.push(p.slice(a,e).replace(/\s+$/,""));a=e}if(a<p.length)o.push(p.slice(a));return o}
+function sentStarts(i){if(TIMES[i])return TIMES[i];var ps=S[i]||[],all=[];for(var k=0;k<ps.length;k++)all=all.concat(splitS(ps[k]));
+  var d=(cur===i&&isFinite(au.duration)&&au.duration)||len(i),tot=0,st=[],acc=0;for(k=0;k<all.length;k++)tot+=all[k].length+12;
+  for(k=0;k<all.length;k++){st.push(tot?acc/tot*d:0);acc+=all[k].length+12}return st}
+function syncSent(){if(openS<0||openS!==cur||!AUDIO[cur])return;var st=sentStarts(cur),t=au.currentTime,k=-1;
+  for(var j=0;j<st.length;j++)if(st[j]<=t+0.05)k=j;
+  if(k===sentIdx)return;var box=$("sB"),o=box.querySelector(".sn.now");if(o)o.className="sn";sentIdx=k;if(k<0)return;
+  var n=box.querySelector('.sn[data-k="'+k+'"]');if(!n)return;n.className="sn now";
+  if(!au.paused&&Date.now()-userScroll>4000){var bt=box.getBoundingClientRect(),nt=n.getBoundingClientRect();if(nt.top<bt.top+40||nt.bottom>bt.bottom-40)box.scrollTop+=nt.top-bt.top-bt.height/3}}
+$("sB").addEventListener("click",function(e){var n=e.target;if(!n||!n.getAttribute||n.getAttribute("data-k")===null||openS<0||!AUDIO[openS])return;
+  var st=sentStarts(openS),k=+n.getAttribute("data-k"),go=function(){au.currentTime=Math.max(0,(sentStarts(openS)[k]||0)-0.15);tryPlay();count("sentence/unit-"+openS)};
+  if(cur!==openS){select(openS,false);var w=function(){au.removeEventListener("loadedmetadata",w);go()};au.addEventListener("loadedmetadata",w);au.load()}else go()});
+$("sB").addEventListener("wheel",function(){userScroll=Date.now()});$("sB").addEventListener("touchmove",function(){userScroll=Date.now()});
 var fs=parseFloat(sget("fs")||"17")||17;
 function applyFs(){$("sB").style.setProperty("--fs",fs+"px")}
-function openScript(i){openS=i;lastFocus=document.activeElement;
+function openScript(i){if(openS!==i)count("script/unit-"+i);openS=i;lastFocus=document.activeElement;
   $("sU").textContent=U[i][0]+" · "+U[i][1];$("sT").textContent=U[i][2]||U[i][1];
-  var b='<p class="tip">Maslahat: avval skriptsiz tinglang, keyin matn bilan tekshiring.</p>';
-  var ps=S[i]||[];if(!ps.length)b+="<p>Skript yuklanmoqda…</p>";for(var k=0;k<ps.length;k++)b+="<p>"+esc(ps[k])+"</p>";
-  $("sB").innerHTML=b;$("sB").scrollTop=0;applyFs();
+  var ps=S[i]||[],live=!!AUDIO[i],b='<p class="tip">'+T("tip")+(live?" "+T("tipLive"):"")+'</p>',k2=0;
+  if(!ps.length)b+="<p>"+T("loadingScript")+"</p>";
+  for(var k=0;k<ps.length;k++){var ss=splitS(ps[k]);b+="<p>";for(var m=0;m<ss.length;m++){b+='<span class="sn" data-k="'+(k2++)+'">'+esc(ss[m])+'</span> '}b+="</p>"}
+  $("sB").innerHTML=b;$("sB").className="sbody"+(live?" live":"");$("sB").scrollTop=0;applyFs();sentIdx=-1;syncSent();
   $("sPlay").hidden=!AUDIO[i];setIcon();
   $("veil").hidden=false;document.body.style.overflow="hidden";$("sheet").focus()}
 function closeScript(){$("veil").hidden=true;document.body.style.overflow="";openS=-1;if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
@@ -513,14 +630,14 @@ bar.addEventListener("input",function(){drag=true;$("cur").textContent=fmt(bar.v
 bar.addEventListener("change",function(){au.currentTime=+bar.value;drag=false});
 au.addEventListener("loadedmetadata",function(){bar.max=au.duration;$("dur").textContent=fmt(au.duration);if(cur>=0)sset("len"+cur,au.duration)});
 au.addEventListener("timeupdate",function(){if(!drag){bar.value=au.currentTime;$("cur").textContent=fmt(au.currentTime);paint()}
-  if(Math.abs(au.currentTime-last)>5){last=au.currentTime;sset("pos"+cur,au.currentTime);
+  syncSent();if(Math.abs(au.currentTime-last)>5){last=au.currentTime;sset("pos"+cur,au.currentTime);
     var pi=document.querySelector('#unit-card-'+cur+' .prog i');if(pi&&au.duration)pi.style.width=(au.currentTime/au.duration*100)+"%"}});
 au.addEventListener("play",setIcon);
 au.addEventListener("pause",function(){if(cur>=0)sset("pos"+cur,au.currentTime);setIcon()});
 au.addEventListener("ended",function(){sset("pos"+cur,0);sset("done"+cur,"1");render();setIcon()});
-au.addEventListener("waiting",function(){$("msg").textContent="Yuklanmoqda…";$("msg").hidden=false});
+au.addEventListener("waiting",function(){$("msg").textContent=T("loading");$("msg").hidden=false});
 au.addEventListener("playing",function(){$("msg").hidden=true});
-au.addEventListener("error",function(){if(cur<0)return;$("msg").textContent="Audio yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.";$("msg").hidden=false});
+au.addEventListener("error",function(){if(cur<0)return;$("msg").textContent=T("err");$("msg").hidden=false});
 if("mediaSession" in navigator){try{navigator.mediaSession.setActionHandler("seekbackward",back);navigator.mediaSession.setActionHandler("seekforward",fwd);
   navigator.mediaSession.setActionHandler("play",tryPlay);navigator.mediaSession.setActionHandler("pause",function(){au.pause()})}catch(e){}}
 
@@ -532,6 +649,15 @@ $("fAll").onclick=function(){filt("all")};$("fReady").onclick=function(){filt("r
 window.addEventListener("resize",moveThumb);
 $("q").addEventListener("input",render);
 
+/* ---------- statistics (GoatCounter: no cookies, no personal data) ---------- */
+var GC=""; /* GoatCounter code, e.g. "mem-listening" — counting is off while this is empty */
+function count(path){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:path,event:true})}catch(e){}}
+if(GC&&location.protocol==="https:"){var gs=document.createElement("script");gs.async=true;gs.src="https://gc.zgo.at/count.js";gs.setAttribute("data-goatcounter","https://"+GC+".goatcounter.com/count");document.body.appendChild(gs)}
+
+/* language + mode buttons */
+var lb=document.querySelectorAll(".langs button");for(var li=0;li<lb.length;li++)lb[li].onclick=function(){lang=this.getAttribute("data-l");sset("lang",lang);applyLang();render();if(openS>=0)openScript(openS);if(cur>=0)setIcon();count("lang/"+lang)};
+$("modeB").onclick=function(){setMode(mode2==="light"?"dark":"light")};
+
 /* the earlier app version installed an offline helper; remove it and its saved files */
 try{if("serviceWorker" in navigator&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(rs){for(var i=0;i<rs.length;i++)rs[i].unregister()}).catch(function(){});
   if(window.caches&&caches.keys)caches.keys().then(function(ks){for(var i=0;i<ks.length;i++)if(/^mem-/.test(ks[i]))caches.delete(ks[i])}).catch(function(){})}catch(e){}
@@ -541,7 +667,7 @@ function route(){var m=location.hash.match(/^#(unit|script)-(\d+)$/);if(!m)retur
   if(m[1]==="script"){openScript(i);return}
   if(AUDIO[i])select(i,false);
   var el=$("unit-card-"+i);if(el){if(el.scrollIntoView)el.scrollIntoView({block:"center"});el.className+=" flash";setTimeout(function(){el.className=el.className.replace(" flash","")},2200)}}
-render();moveThumb();route();window.addEventListener("hashchange",route);
+setMode(mode2,true);drawHex();applyLang();render();moveThumb();route();window.addEventListener("hashchange",route);
 fetch("scripts.json").then(function(r){return r.json()}).then(function(d){S=d;hero();if(openS>=0)openScript(openS);if(/^#script-/.test(location.hash))route()}).catch(function(){});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveThumb);
 })();
