@@ -321,6 +321,7 @@ h2{font-size:15px;font-weight:700;color:var(--mute);margin:28px 0 12px}
 .sbody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 24px calc(28px + env(safe-area-inset-bottom,0px));font-size:var(--fs,17px);line-height:1.7;color:#e7edf6}
 .sbody p{margin:0 0 1em;max-width:62ch}
 .sbody h3{font-size:15px;color:var(--teal);margin:0 0 10px}
+.lock{text-align:center;padding:34px 18px 26px;color:var(--mute)}.lock svg{color:var(--teal,#35b9bc);margin-bottom:10px}.lock h3{margin:0 0 8px;font-size:19px;color:var(--ink,inherit)}.lock p{margin:0 auto;max-width:34ch;font-size:15px;line-height:1.5}
 .tip{font-size:14px;color:var(--mute);margin:0 0 16px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.06)}
 .sclose{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);margin-left:8px}
 .sclose svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
@@ -517,7 +518,7 @@ search:"Unit raqami yoki mavzu…",fAll:"Hammasi",fReady:"Audio bor",fGo:"Davom 
 g0:"Boshlanish",gu:"{a}–{b} unit",note0:"Audiolar tez orada qo‘shiladi. Skriptlarni hozirdan o‘qish mumkin.",noteSome:"Ba’zi unitlarning audiosi hali qo‘shilmagan. Ularning skriptini o‘qish mumkin.",
 empty:"Hech narsa topilmadi.",emptyGo:"Hali boshlangan audio yo‘q.",soon:"Tez orada",done:"Tinglangan",ready:"Audio bor",
 ctaStart:"Tinglashni boshlash",ctaListen:"Tinglash: ",ctaGo:"Davom etish: ",ctaNone:"Audiolar tez orada",listen:"Tinglash",pause:"To‘xtatish",play:"Ijro etish",
-tip:"Maslahat: avval skriptsiz tinglang, keyin matn bilan tekshiring.",tipLive:"Gapni bossangiz, audio o‘sha joydan boshlanadi. Eshitilayotgan gap ajratib ko‘rsatiladi.",loadingScript:"Skript yuklanmoqda…",
+tip:"Maslahat: avval skriptsiz tinglang, keyin matn bilan tekshiring.",tipLive:"Gapni bossangiz, audio o‘sha joydan boshlanadi. Eshitilayotgan gap ajratib ko‘rsatiladi.",lockT:"Skript hozircha yopiq",lockA:"Avval audioni oxirigacha tinglang. Shundan so‘ng matn shu yerda ochiladi.",lockN:"Bu unit audiosi hali tayyor emas. Audio qo‘shilib, uni tinglab bo‘lganingizdan keyin skript ochiladi.",lockS:"Audio o‘tkazib yuborilgan joylar bilan tinglandi. Skriptni ochish uchun uni to‘liq tinglang.",loadingScript:"Skript yuklanmoqda…",
 loading:"Yuklanmoqda…",err:"Audio yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.",back:"10 soniya orqaga",fwd:"10 soniya oldinga",speed:"Tezlik",seek:"Audio joyi",smaller:"Kichikroq matn",bigger:"Kattaroq matn",close:"Yopish",
 scriptOf:"{u} skripti",dark:"Qorong‘i rejim",light:"Yorug‘ rejim",searchL:"Unit qidirish"},
 ru:{h1a:"Слушайте, понимайте,",h1b:"говорите.",lead:"Аудио и скрипты к заданиям listening из учебника. Выберите юнит, послушайте, затем проверьте себя по скрипту.",
@@ -527,7 +528,7 @@ search:"Номер юнита или тема…",fAll:"Все",fReady:"Есть
 g0:"Начало",gu:"Юниты {a}–{b}",note0:"Аудио скоро появятся. Скрипты уже можно читать.",noteSome:"Для некоторых юнитов аудио ещё нет. Их скрипты можно читать.",
 empty:"Ничего не найдено.",emptyGo:"Вы ещё не начали ни одно аудио.",soon:"Скоро",done:"Прослушано",ready:"Есть аудио",
 ctaStart:"Начать слушать",ctaListen:"Слушать: ",ctaGo:"Продолжить: ",ctaNone:"Аудио скоро",listen:"Слушать",pause:"Пауза",play:"Воспроизвести",
-tip:"Совет: сначала слушайте без скрипта, затем проверьте себя по тексту.",tipLive:"Нажмите на предложение — аудио начнётся с этого места. Звучащее предложение подсвечивается.",loadingScript:"Скрипт загружается…",
+tip:"Совет: сначала слушайте без скрипта, затем проверьте себя по тексту.",tipLive:"Нажмите на предложение — аудио начнётся с этого места. Звучащее предложение подсвечивается.",lockT:"Скрипт пока закрыт",lockA:"Сначала прослушайте аудио до конца. После этого текст откроется здесь.",lockN:"Аудио к этому юниту ещё не готово. Скрипт откроется, когда аудио будет добавлено и вы его прослушаете.",lockS:"Аудио прослушано с пропусками. Чтобы открыть скрипт, прослушайте его полностью.",loadingScript:"Скрипт загружается…",
 loading:"Загрузка…",err:"Аудио не загрузилось. Проверьте интернет и попробуйте снова.",back:"Назад на 10 секунд",fwd:"Вперёд на 10 секунд",speed:"Скорость",seek:"Позиция аудио",smaller:"Мельче",bigger:"Крупнее",close:"Закрыть",
 scriptOf:"Скрипт: {u}",dark:"Тёмная тема",light:"Светлая тема",searchL:"Поиск юнита"},
 en:{h1a:"Listen, understand,",h1b:"speak.",lead:"Audio and audioscripts for the listening tasks in the coursebook. Choose a unit, listen, then check yourself with the script.",
@@ -537,7 +538,7 @@ search:"Unit number or topic…",fAll:"All",fReady:"With audio",fGo:"In progress
 g0:"Start",gu:"Units {a}–{b}",note0:"Audio is coming soon. You can already read the scripts.",noteSome:"Some units don’t have audio yet. You can read their scripts.",
 empty:"Nothing found.",emptyGo:"You haven’t started any audio yet.",soon:"Coming soon",done:"Listened",ready:"Audio",
 ctaStart:"Start listening",ctaListen:"Listen: ",ctaGo:"Continue: ",ctaNone:"Audio coming soon",listen:"Listen",pause:"Pause",play:"Play",
-tip:"Tip: listen without the script first, then check yourself with the text.",tipLive:"Tap a sentence to play from there. The sentence you hear is highlighted.",loadingScript:"Loading the script…",
+tip:"Tip: listen without the script first, then check yourself with the text.",tipLive:"Tap a sentence to play from there. The sentence you hear is highlighted.",lockT:"Script locked for now",lockA:"Listen to the audio all the way through first. The text will open here afterwards.",lockN:"The audio for this unit is not ready yet. The script opens once the audio is added and you have listened to it.",lockS:"Parts of the audio were skipped. Listen to the whole recording to unlock the script.",loadingScript:"Loading the script…",
 loading:"Loading…",err:"The audio didn’t load. Check your internet and try again.",back:"Back 10 seconds",fwd:"Forward 10 seconds",speed:"Speed",seek:"Audio position",smaller:"Smaller text",bigger:"Larger text",close:"Close",
 scriptOf:"{u} script",dark:"Dark mode",light:"Light mode",searchL:"Search units"}};
 var lang=sget("lang");if(!L[lang])lang="uz";
@@ -664,13 +665,19 @@ $("sB").addEventListener("click",function(e){var n=e.target;if(!n||!n.getAttribu
 $("sB").addEventListener("wheel",function(){userScroll=Date.now()});$("sB").addEventListener("touchmove",function(){userScroll=Date.now()});
 var fs=parseFloat(sget("fs")||"17")||17;
 function applyFs(){$("sB").style.setProperty("--fs",fs+"px")}
+var heard={},skipped={},hT=0;
+function heardOf(i){if(heard[i]==null)heard[i]=parseFloat(sget("heard"+i)||"0")||0;return heard[i]}
+function unlocked(i){return sget("open"+i)==="1"}
+au.addEventListener("seeking",function(){hT=au.currentTime});
 function openScript(i){if(openS!==i)count("script/unit-"+i);openS=i;lastFocus=document.activeElement;
   $("sU").textContent=U[i][0]+" · "+U[i][1];$("sT").textContent=U[i][2]||U[i][1];
   var ps=S[i]||[],live=!!AUDIO[i],b='<p class="tip">'+T("tip")+(live?" "+T("tipLive"):"")+'</p>',k2=0;
+  if(!unlocked(i)){$("sB").innerHTML='<div class="lock"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><h3>'+T("lockT")+'</h3><p>'+T(!live?"lockN":(skipped[i]?"lockS":"lockA"))+'</p></div>';
+    $("sB").className="sbody";applyFs();sentIdx=-1;$("fsU").hidden=$("fsD").hidden=true;$("sPlay").hidden=!live;setIcon();$("veil").hidden=false;document.body.style.overflow="hidden";$("sheet").focus();return}
   if(!ps.length)b+="<p>"+T("loadingScript")+"</p>";
   for(var k=0;k<ps.length;k++){var ss=splitS(ps[k]);b+="<p>";for(var m=0;m<ss.length;m++){b+='<span class="sn" data-k="'+(k2++)+'">'+esc(ss[m])+'</span> '}b+="</p>"}
   $("sB").innerHTML=b;$("sB").className="sbody"+(live?" live":"");$("sB").scrollTop=0;applyFs();sentIdx=-1;syncSent();
-  $("sPlay").hidden=!AUDIO[i];setIcon();
+  $("fsU").hidden=$("fsD").hidden=false;$("sPlay").hidden=!AUDIO[i];setIcon();
   $("veil").hidden=false;document.body.style.overflow="hidden";$("sheet").focus()}
 function closeScript(){$("veil").hidden=true;document.body.style.overflow="";openS=-1;if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
 $("sX").onclick=closeScript;
@@ -706,12 +713,14 @@ function paint(){var m=+bar.max||0;bar.style.setProperty("--p",(m?bar.value/m*10
 bar.addEventListener("input",function(){drag=true;$("cur").textContent=fmt(bar.value);paint()});
 bar.addEventListener("change",function(){au.currentTime=+bar.value;drag=false});
 au.addEventListener("loadedmetadata",function(){bar.max=au.duration;$("dur").textContent=fmt(au.duration);if(cur>=0)sset("len"+cur,au.duration)});
-au.addEventListener("timeupdate",function(){if(!drag){bar.value=au.currentTime;$("cur").textContent=fmt(au.currentTime);paint()}
+au.addEventListener("timeupdate",function(){var dt=au.currentTime-hT;hT=au.currentTime;if(!au.paused&&cur>=0&&dt>0&&dt<1.6){heard[cur]=heardOf(cur)+dt;if(Math.random()<.1)sset("heard"+cur,heard[cur])}if(!drag){bar.value=au.currentTime;$("cur").textContent=fmt(au.currentTime);paint()}
   syncSent();if(Math.abs(au.currentTime-last)>5){last=au.currentTime;sset("pos"+cur,au.currentTime);
     var pi=document.querySelector('#unit-card-'+cur+' .prog i');if(pi&&au.duration)pi.style.width=(au.currentTime/au.duration*100)+"%"}});
 au.addEventListener("play",setIcon);
 au.addEventListener("pause",function(){if(cur>=0)sset("pos"+cur,au.currentTime);setIcon()});
-au.addEventListener("ended",function(){sset("pos"+cur,0);sset("done"+cur,"1");render();setIcon()});
+au.addEventListener("ended",function(){var u=cur,h=heardOf(u);sset("pos"+u,0);sset("done"+u,"1");
+  if(au.duration&&h>=0.75*au.duration){sset("open"+u,"1");skipped[u]=0}else skipped[u]=1;
+  sset("heard"+u,0);heard[u]=0;render();setIcon();if(openS===u)openScript(u)});
 au.addEventListener("waiting",function(){$("msg").textContent=T("loading");$("msg").hidden=false});
 au.addEventListener("playing",function(){$("msg").hidden=true});
 au.addEventListener("error",function(){if(cur<0)return;$("msg").textContent=T("err");$("msg").hidden=false});
