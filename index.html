@@ -401,6 +401,51 @@ h2{font-size:15px;font-weight:700;color:var(--mute);margin:28px 0 12px}
 [data-mode=light] .u.on{background:linear-gradient(140deg,rgba(51,224,210,.28),rgba(143,125,255,.16) 60%,rgba(255,255,255,.6))}
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){[data-mode=light] .blur{background:rgba(255,255,255,.95)}}
 </style>
+<style>
+/* ---------- motion: transform + opacity only, off for reduced motion and lite mode ---------- */
+@-webkit-keyframes rise{from{opacity:0;-webkit-transform:translate3d(0,18px,0)}to{opacity:1;-webkit-transform:none}}
+@keyframes rise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+@-webkit-keyframes pop{0%{opacity:0;-webkit-transform:translate3d(0,14px,0) scale(.97)}100%{opacity:1;-webkit-transform:none}}
+@keyframes pop{0%{opacity:0;transform:translate3d(0,14px,0) scale(.97)}100%{opacity:1;transform:none}}
+@-webkit-keyframes dockIn{from{-webkit-transform:translate3d(0,120%,0)}to{-webkit-transform:translate3d(0,0,0)}}
+@keyframes dockIn{from{transform:translate3d(0,120%,0)}to{transform:translate3d(0,0,0)}}
+@-webkit-keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@-webkit-keyframes eqb{0%,100%{-webkit-transform:scaleY(.35)}50%{-webkit-transform:scaleY(1)}}@keyframes eqb{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@-webkit-keyframes ring{0%{opacity:.7;-webkit-transform:scale(1)}100%{opacity:0;-webkit-transform:scale(1.6)}}@keyframes ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+.pb{position:relative}.pb::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;border:2px solid var(--teal);opacity:0;pointer-events:none}
+@-webkit-keyframes shine{from{-webkit-transform:translateX(-120%)}to{-webkit-transform:translateX(220%)}}@keyframes shine{from{transform:translateX(-120%)}to{transform:translateX(220%)}}
+.eq{display:none;align-items:flex-end;height:14px;margin-left:6px}
+.eq i{width:3px;height:14px;margin-left:2px;border-radius:2px;background:var(--teal);-webkit-transform-origin:bottom;transform-origin:bottom}
+.u.playing .eq{display:-webkit-inline-box;display:inline-flex}
+.cta{position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none;-webkit-transform:translateX(-120%);transform:translateX(-120%)}
+@media (prefers-reduced-motion:no-preference){
+html:not(.lite) .hero .eyebrow,html:not(.lite) .hero h1,html:not(.lite) .hero .lead,html:not(.lite) .hero .kpis,html:not(.lite) .hero .acts,html:not(.lite) .hero .dev,html:not(.lite) .steps li{-webkit-animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+html:not(.lite) .hero h1{-webkit-animation-delay:.06s;animation-delay:.06s}
+html:not(.lite) .hero .lead{-webkit-animation-delay:.14s;animation-delay:.14s}
+html:not(.lite) .hero .kpis{-webkit-animation-delay:.2s;animation-delay:.2s}
+html:not(.lite) .hero .acts{-webkit-animation-delay:.26s;animation-delay:.26s}
+html:not(.lite) .hero .dev{-webkit-animation-delay:.18s;animation-delay:.18s}
+html:not(.lite) .steps li:nth-child(1){-webkit-animation-delay:.32s;animation-delay:.32s}
+html:not(.lite) .steps li:nth-child(2){-webkit-animation-delay:.38s;animation-delay:.38s}
+html:not(.lite) .steps li:nth-child(3){-webkit-animation-delay:.44s;animation-delay:.44s}
+.anim .grid>li{-webkit-animation:pop .5s cubic-bezier(.2,.8,.2,1) both;animation:pop .5s cubic-bezier(.2,.8,.2,1) both;-webkit-animation-delay:var(--dl,0s);animation-delay:var(--dl,0s)}
+.anim h2{-webkit-animation:fadeIn .4s both;animation:fadeIn .4s both}
+.dock.in{-webkit-animation:dockIn .55s cubic-bezier(.2,1.1,.3,1) both;animation:dockIn .55s cubic-bezier(.2,1.1,.3,1) both}
+.veil{-webkit-animation:fadeIn .25s both;animation:fadeIn .25s both}
+.u.playing .eq i{-webkit-animation:eqb .9s ease-in-out infinite;animation:eqb .9s ease-in-out infinite}
+.u.playing .eq i:nth-child(2){-webkit-animation-delay:-.3s;animation-delay:-.3s}.u.playing .eq i:nth-child(3){-webkit-animation-delay:-.6s;animation-delay:-.6s}
+.u.on.playing .pb::after{-webkit-animation:ring 1.6s ease-out infinite;animation:ring 1.6s ease-out infinite}
+.cta:hover::after{-webkit-animation:shine .9s ease;animation:shine .9s ease}
+.prog i{-webkit-transition:width .5s cubic-bezier(.2,.8,.2,1);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.cta:active,.ghost:active,.pb:active,.big,.ic:active,.mini:active,.sbtn:active,.seg button:active,.langs button:active,.modeB:active,.sclose:active{-webkit-transition:-webkit-transform .12s ease-out;transition:transform .12s ease-out}
+.cta:active,.ghost:active,.pb:active,.big:active,.ic:active,.mini:active,.sbtn:active,.seg button:active,.langs button:active,.modeB:active,.sclose:active{-webkit-transform:scale(.93);transform:scale(.93)}
+@media(hover:hover){.big:hover{-webkit-transform:scale(1.06);transform:scale(1.06)}.modeB:hover svg{-webkit-transform:rotate(-20deg);transform:rotate(-20deg)}}
+.modeB svg{-webkit-transition:-webkit-transform .4s cubic-bezier(.3,1.5,.5,1);transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.swap [data-i],.swap .grid h2,.swap #groups{-webkit-animation:fadeIn .35s both;animation:fadeIn .35s both}
+::view-transition-old(root),::view-transition-new(root){-webkit-animation:none;animation:none;mix-blend-mode:normal}
+}
+</style>
 <script>
 (function(){
 /* Audio files: add an entry when a recording is uploaded, e.g. 5:{f:"audio/unit05.mp3",d:142} */
@@ -529,14 +574,16 @@ var playI='<path class="pl" d="M8 5v14l11-7z"/>',pauseI='<path d="M7 5h4v14H7zM1
 function card(i){var u=U[i],a=AUDIO[i],on=i===cur,pl=on&&!au.paused,p=pct(i),d=len(i),c="";
   if(!a)c='<span class="chip">'+T("soon")+'</span>';
   else{c+=isDone(i)?'<span class="chip done">'+T("done")+'</span>':p>1?'<span class="chip ok">'+Math.round(p)+'%</span>':'<span class="chip ok">'+T("ready")+'</span>'}
-  return '<li><div class="u lg'+(a?" ready":" off")+(on?" on":"")+'" data-i="'+i+'" id="unit-card-'+i+'">'+
-  '<div class="row"><span class="num" aria-hidden="true">'+(i===0?"IN":(i<10?"0":"")+i)+'</span><span class="chips">'+c+'</span></div>'+
+  return '<li style="--dl:'+(animN<14?animN++*0.035:0.49)+'s"><div class="u lg'+(a?" ready":" off")+(on?" on":"")+(pl?" playing":"")+'" data-i="'+i+'" id="unit-card-'+i+'">'+
+  '<div class="row"><span class="num" aria-hidden="true">'+(i===0?"IN":(i<10?"0":"")+i)+'</span><span class="chips">'+c+'<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span></div>'+
   '<div class="h">'+esc(u[1])+'</div><div class="s">'+esc(u[0])+(u[2]?" · "+esc(u[2]):"")+'</div>'+
   '<div class="ft"><span class="prog"><i style="width:'+(isDone(i)?100:p)+'%"></i></span>'+(d?'<span class="dur">'+fmt(d)+'</span>':"")+
   '<button class="sbtn" data-s="'+i+'" aria-label="'+esc(T("script")+" — "+u[0])+'">'+T("script")+'</button>'+
   '<button class="pb" data-p="'+i+'"'+(a?"":" disabled")+' aria-label="'+esc(u[0]+" — "+(a?(pl?T("pause"):T("listen")):T("soon")))+'"><svg viewBox="0 0 24 24">'+(pl?pauseI:playI)+'</svg></button></div></div></li>'}
 
-function render(){
+var animN=0,firstRender=true;
+function render(animate){
+  var lite=/(^| )lite( |$)/.test(document.documentElement.className);animN=0;
   var q=$("q").value.replace(/^\s+|\s+$/g,"").toLowerCase(),out="",total=0,go=0;
   for(var x=0;x<U.length;x++)if(inProg(x))go++;
   $("cGo").textContent=go;
@@ -547,7 +594,7 @@ function render(){
       if(q&&(U[i].join(" ")+" "+i+" "+(S[i]||[]).join(" ")).toLowerCase().indexOf(q)<0)continue;
       html+=card(i);n++}
     if(n){out+='<h2>'+esc(T(G[g][0]).replace("{a}",G[g][1]).replace("{b}",G[g][2]))+'</h2><ul class="grid">'+html+'</ul>';total+=n}}
-  $("groups").innerHTML=out;$("empty").hidden=total>0;
+  var gr=$("groups");gr.className=(animate||firstRender)&&!lite?"anim":"";firstRender=false;gr.innerHTML=out;$("empty").hidden=total>0;
   $("empty").textContent=mode==="go"?T("emptyGo"):T("empty");
   hero();
 }
@@ -561,6 +608,7 @@ function hero(){var t=nextTarget(),c=$("cta"),v=t<0?7:t;
 
 function setIcon(){var p=!au.paused;$("ppI").setAttribute("d",p?"M7 5h4v14H7zM13 5h4v14h-4z":"M8 5v14l11-7z");$("pp").setAttribute("aria-label",p?T("pause"):T("play"));
   var b=document.querySelector('.pb[data-p="'+cur+'"]');if(b)b.querySelector("svg").innerHTML=p?pauseI:playI;
+  var cd=$("unit-card-"+cur);if(cd){cd.className=cd.className.replace(" playing","")+(p?" playing":"")}
   $("sPlay").textContent=(openS===cur&&p)?T("pause"):T("listen")}
 function tryPlay(){var p=au.play();if(p&&p.catch)p.catch(function(){})}
 function toggle(){if(cur<0)return;if(au.paused)tryPlay();else au.pause()}
@@ -573,7 +621,7 @@ function select(i,autoplay){
     var onMeta=function(){au.removeEventListener("loadedmetadata",onMeta);if(saved>3&&saved<au.duration-3)au.currentTime=saved};
     au.addEventListener("loadedmetadata",onMeta);
     $("pT").textContent=U[i][0]+" · "+U[i][1];$("pS").textContent=U[i][2]||"Listening";
-    $("dock").hidden=false;$("msg").hidden=true;$("dur").textContent=fmt(len(i));bar.value=0;bar.style.setProperty("--p","0%");$("cur").textContent="0:00";
+    if($("dock").hidden){$("dock").hidden=false;$("dock").className="dock pad in"}$("msg").hidden=true;$("dur").textContent=fmt(len(i));bar.value=0;bar.style.setProperty("--p","0%");$("cur").textContent="0:00";
     try{history.replaceState(null,"","#unit-"+i)}catch(e){}
     if("mediaSession" in navigator&&window.MediaMetadata){try{navigator.mediaSession.metadata=new MediaMetadata({title:U[i][0]+": "+U[i][1],artist:"Mastering English for Management",album:"Listening"})}catch(e){}}
     render();
@@ -656,10 +704,10 @@ if("mediaSession" in navigator){try{navigator.mediaSession.setActionHandler("see
 /* filter */
 function moveThumb(){var b=document.querySelector('.seg button[aria-pressed="true"]'),t=$("thumb");if(!b)return;
   t.style.width=b.offsetWidth+"px";t.style.webkitTransform=t.style.transform="translateX("+b.offsetLeft+"px)"}
-function filt(m){mode=m;$("fAll").setAttribute("aria-pressed",m==="all");$("fReady").setAttribute("aria-pressed",m==="ready");$("fGo").setAttribute("aria-pressed",m==="go");moveThumb();render()}
+function filt(m){mode=m;$("fAll").setAttribute("aria-pressed",m==="all");$("fReady").setAttribute("aria-pressed",m==="ready");$("fGo").setAttribute("aria-pressed",m==="go");moveThumb();render(true)}
 $("fAll").onclick=function(){filt("all")};$("fReady").onclick=function(){filt("ready")};$("fGo").onclick=function(){filt("go")};
 window.addEventListener("resize",moveThumb);
-$("q").addEventListener("input",render);
+var qT=0;$("q").addEventListener("input",function(){clearTimeout(qT);qT=setTimeout(function(){render(true)},120)});
 
 /* ---------- statistics (GoatCounter: no cookies, no personal data) ---------- */
 var GC="mem-listening"; /* GoatCounter: mem-listening.goatcounter.com */
@@ -667,8 +715,13 @@ var gcQ=[];function count(path){try{if(window.goatcounter&&window.goatcounter.co
 if(GC&&location.protocol==="https:"){var gs=document.createElement("script");gs.async=true;gs.src="https://gc.zgo.at/count.js";gs.setAttribute("data-goatcounter","https://"+GC+".goatcounter.com/count");gs.onload=function(){var q=gcQ;gcQ=[];for(var i=0;i<q.length;i++)count(q[i])};document.body.appendChild(gs)}
 
 /* language + mode buttons */
-var lb=document.querySelectorAll(".langs button");for(var li=0;li<lb.length;li++)lb[li].onclick=function(){lang=this.getAttribute("data-l");sset("lang",lang);applyLang();render();if(openS>=0)openScript(openS);if(cur>=0)setIcon();count("lang/"+lang)};
-$("modeB").onclick=function(){setMode(mode2==="light"?"dark":"light")};
+var lb=document.querySelectorAll(".langs button");for(var li=0;li<lb.length;li++)lb[li].onclick=function(){lang=this.getAttribute("data-l");sset("lang",lang);var de=document.documentElement;de.className=de.className.replace(" swap","")+" swap";setTimeout(function(){de.className=de.className.replace(" swap","")},400);applyLang();render();if(openS>=0)openScript(openS);if(cur>=0)setIcon();count("lang/"+lang)};
+$("modeB").onclick=function(e){var next=mode2==="light"?"dark":"light",de=document.documentElement;sset("mode",next);
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(!document.startViewTransition||reduce||/(^| )lite( |$)/.test(de.className)){setMode(next);return}
+  var r=this.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  var vt=document.startViewTransition(function(){setMode(next)});
+  vt.ready.then(function(){de.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+rad+"px at "+x+"px "+y+"px)"]},{duration:550,easing:"cubic-bezier(.2,.8,.2,1)",pseudoElement:"::view-transition-new(root)"})}).catch(function(){})};
 
 /* the earlier app version installed an offline helper; remove it and its saved files */
 try{if("serviceWorker" in navigator&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(rs){for(var i=0;i<rs.length;i++)rs[i].unregister()}).catch(function(){});
@@ -679,7 +732,10 @@ function route(){var m=location.hash.match(/^#(unit|script)-(\d+)$/);if(!m)retur
   if(m[1]==="script"){openScript(i);return}
   if(AUDIO[i])select(i,false);
   var el=$("unit-card-"+i);if(el){if(el.scrollIntoView)el.scrollIntoView({block:"center"});el.className+=" flash";setTimeout(function(){el.className=el.className.replace(" flash","")},2200)}}
-setMode(mode2,true);drawHex();applyLang();render();moveThumb();route();window.addEventListener("hashchange",route);
+setMode(mode2,true);drawHex();applyLang();render();
+(function(){var els=document.querySelectorAll(".kpi b"),reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;if(reduce||!window.requestAnimationFrame)return;
+  for(var i=0;i<els.length;i++)(function(el){var to=parseInt(el.textContent,10);if(!(to>1))return;var t0=null;el.textContent="0";
+    function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/900),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v;if(k<1)requestAnimationFrame(step)}setTimeout(function(){requestAnimationFrame(step)},250)})(els[i])})();moveThumb();route();window.addEventListener("hashchange",route);
 fetch("scripts.json").then(function(r){return r.json()}).then(function(d){S=d;hero();if(openS>=0)openScript(openS);if(/^#script-/.test(location.hash))route()}).catch(function(){});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveThumb);
 })();
