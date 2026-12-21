@@ -348,7 +348,7 @@ h2{font-size:15px;font-weight:700;color:var(--mute);margin:28px 0 12px}
 <style>
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.dev{max-width:540px}.steps ol{grid-template-columns:1fr}}
 @media(max-width:640px){
-.nav{height:58px}.lvl{display:none}.langs{margin-right:6px}.langs button{min-width:34px;padding:0 6px}.brand>span{display:none}.brand small{display:none}.brand{font-size:14px}
+.nav{height:58px;padding:0 9px 0 12px}.lvl{display:none}.langs{margin-right:6px;padding:3px}.langs button{height:32px;min-width:36px;padding:0 6px;font-size:12.5px}.lthumb{top:3px;height:32px}.modeB{width:40px;height:40px}.brand>span{display:none}.brand small{display:none}.brand{font-size:14px}
 .lead{font-size:16px}.kpi{padding-right:14px}.kpi+.kpi{padding-left:14px}.kpi b{font-size:24px}.kpi span{font-size:13px}
 .dev{display:none}.hero{padding-bottom:16px}.acts>.cta{flex:1}
 .seg{width:100%}.seg button{flex:1;padding:0 6px}.seg em{display:none}
@@ -452,7 +452,9 @@ html:not(.lite) .steps li:nth-child(3){-webkit-animation-delay:.44s;animation-de
 <script>
 (function(){
 /* Audio files: add an entry when a recording is uploaded, e.g. 5:{f:"audio/unit05.mp3",d:142} */
-var AUDIO={};
+var AUDIO={
+1:{f:"audio/unit01.mp3",d:55.5}
+};
 
 var U=[
 ["Introduction","Independence Day","Independence Day in Tashkent"],
@@ -641,7 +643,9 @@ function select(i,autoplay){
 }
 
 /* script sheet: sentences follow the audio */
-var TIMES={}; /* exact start time (seconds) of each sentence, added for a unit once its audio is in */
+var TIMES={
+1:[0.15,11.4,14.86,24.74,32.75,39.87,48.21]
+}; /* exact start time (seconds) of each sentence, added for a unit once its audio is in */
 var sentIdx=-1,userScroll=0;
 function splitS(p){var re=/[.!?]+["”’)]*\s+(?=[A-Z“"‘(])/g,o=[],a=0,m;while((m=re.exec(p))){var e=m.index+m[0].length;o.push(p.slice(a,e).replace(/\s+$/,""));a=e}if(a<p.length)o.push(p.slice(a));return o}
 function sentStarts(i){if(TIMES[i])return TIMES[i];var ps=S[i]||[],all=[];for(var k=0;k<ps.length;k++)all=all.concat(splitS(ps[k]));
@@ -713,7 +717,7 @@ if("mediaSession" in navigator){try{navigator.mediaSession.setActionHandler("see
   navigator.mediaSession.setActionHandler("play",tryPlay);navigator.mediaSession.setActionHandler("pause",function(){au.pause()})}catch(e){}}
 
 /* filter */
-function moveLThumb(){var b=document.querySelector('.langs button[aria-pressed="true"]'),t=$("lthumb");if(!b||!t)return;t.style.width=b.offsetWidth+"px";t.style.webkitTransform=t.style.transform="translateX("+(b.offsetLeft-4)+"px)"}
+function moveLThumb(){var b=document.querySelector('.langs button[aria-pressed="true"]'),t=$("lthumb");if(!b||!t)return;t.style.width=b.offsetWidth+"px";t.style.webkitTransform=t.style.transform="translateX("+b.offsetLeft+"px)"}
 function squish(el){try{if(el&&el.animate&&!/(^| )lite( |$)/.test(document.documentElement.className))el.animate([{transform:el.style.transform+" scaleX(1)"},{transform:el.style.transform+" scaleX(1.14) scaleY(.9)",offset:.35},{transform:el.style.transform+" scaleX(1)"}],{duration:420,easing:"cubic-bezier(.3,1.2,.4,1)"})}catch(e){}}
 function moveThumb(){moveLThumb();var b=document.querySelector('.seg button[aria-pressed="true"]'),t=$("thumb");if(!b)return;
   t.style.width=b.offsetWidth+"px";t.style.webkitTransform=t.style.transform="translateX("+b.offsetLeft+"px)"}
