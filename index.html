@@ -124,6 +124,10 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
 .acts>*{margin:5px}
 .cta{display:inline-flex;align-items:center;height:54px;padding:0 24px 0 8px;border-radius:999px;background:var(--ink);color:#07101f;font-weight:700;font-size:15px;box-shadow:0 10px 30px -8px rgba(143,125,255,.6)}
 .cta span{width:40px;height:40px;border-radius:50%;background:#07101f;display:flex;align-items:center;justify-content:center;margin-right:12px}
+.cta span{flex:none}.cta{min-width:0}
+@media(max-width:359px){.acts>.cta,.acts>.ghost{flex:1 1 100%;justify-content:center}.acts>.ghost{margin-top:10px}}
+@media(max-width:400px){.cta{padding-right:16px}.ghost{padding:0 15px;font-size:14px}#ctaT{font-size:15px}#ctaT small{font-size:11.5px}}
+#ctaT{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;line-height:1.15;white-space:nowrap;font-size:16px}#ctaT small{font-size:12px;font-weight:600;opacity:.62;margin-bottom:1px}
 .cta svg{width:14px;height:14px;fill:var(--teal);margin-left:2px}
 .cta[aria-disabled=true]{opacity:.6;cursor:default;box-shadow:none}
 .ghost{height:54px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px}
@@ -623,7 +627,7 @@ function hero(){var t=nextTarget(),c=$("cta"),v=t<0?7:t;
   var first=(S[v]&&S[v][0])||"",cut=first.split(" ").slice(0,22).join(" ");
   var w=cut.split(" ");$("vL").innerHTML=esc(w.slice(0,6).join(" "))+' <mark>'+esc(w.slice(6,12).join(" "))+'</mark> '+esc(w.slice(12).join(" "))+"…";
   if(t<0){c.setAttribute("aria-disabled","true");$("ctaT").textContent=T("ctaNone");return}
-  c.removeAttribute("aria-disabled");$("ctaT").textContent=(inProg(t)?T("ctaGo"):T("ctaListen"))+U[t][0]}
+  c.removeAttribute("aria-disabled");$("ctaT").innerHTML='<small>'+(inProg(t)?T("ctaGo"):T("ctaListen")).replace(/[:\s]+$/,"")+'</small>'+U[t][0]}
 
 function setIcon(){var p=!au.paused;$("ppI").setAttribute("d",p?"M7 5h4v14H7zM13 5h4v14h-4z":"M8 5v14l11-7z");$("pp").setAttribute("aria-label",p?T("pause"):T("play"));
   var b=document.querySelector('.pb[data-p="'+cur+'"]');if(b)b.querySelector("svg").innerHTML=p?pauseI:playI;
