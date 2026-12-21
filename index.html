@@ -280,6 +280,7 @@ h2{font-size:15px;font-weight:700;color:var(--mute);margin:28px 0 12px}
 .ic svg{width:22px;height:22px;fill:currentColor}
 .big{width:54px;height:54px;margin:0 8px;border-radius:50%;background:var(--ink);color:#07101f;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15),0 8px 20px -6px rgba(0,0,0,.6)}
 .big svg{width:20px;height:20px;fill:currentColor}
+.xb{min-width:36px;width:36px;padding:0;display:inline-flex;align-items:center;justify-content:center}.xb svg{width:17px;height:17px;fill:currentColor}
 .right{display:flex;align-items:center;justify-content:flex-end;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .mini{height:36px;min-width:44px;padding:0 12px;margin-left:8px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 .seek{padding:0 18px 10px}
@@ -301,7 +302,7 @@ h2{font-size:15px;font-weight:700;color:var(--mute);margin:28px 0 12px}
         <button class="big" id="pp" aria-label="Ijro etish"><svg viewBox="0 0 24 24"><path id="ppI" d="M8 5v14l11-7z"/></svg></button>
         <button class="ic sk" id="fwd" aria-label="10 soniya oldinga" data-ia="fwd"><svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="16" font-size="6.5" text-anchor="middle" font-family="Arial" font-weight="700">10</text></svg></button>
       </div>
-      <div class="right"><span><span id="cur">0:00</span> / <span id="dur">0:00</span></span><button class="mini" id="pScript" data-i="script">Skript</button><button class="mini" id="sp" title="Tezlik" data-it="speed">1×</button></div>
+      <div class="right"><span><span id="cur">0:00</span> / <span id="dur">0:00</span></span><button class="mini" id="pScript" data-i="script">Skript</button><button class="mini" id="sp" title="Tezlik" data-it="speed">1×</button><button class="mini xb" id="pClose" aria-label="Pleerni yopish" data-ia="closeP" title="Pleerni yopish" data-it="closeP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg></button></div>
     </div>
     <div class="seek"><input id="bar" type="range" min="0" max="0" step="0.1" value="0" aria-label="Audio joyi" data-ia="seek"></div>
     <p class="msg" id="msg" hidden></p>
@@ -439,6 +440,8 @@ html:not(.lite) .steps li:nth-child(2){-webkit-animation-delay:.38s;animation-de
 html:not(.lite) .steps li:nth-child(3){-webkit-animation-delay:.44s;animation-delay:.44s}
 .anim .grid>li{-webkit-animation:pop .5s cubic-bezier(.2,.8,.2,1) both;animation:pop .5s cubic-bezier(.2,.8,.2,1) both;-webkit-animation-delay:var(--dl,0s);animation-delay:var(--dl,0s)}
 .anim h2{-webkit-animation:fadeIn .4s both;animation:fadeIn .4s both}
+@-webkit-keyframes dockOut{to{-webkit-transform:translate3d(0,130%,0)}}@keyframes dockOut{to{transform:translate3d(0,130%,0)}}
+.dock.out{-webkit-animation:dockOut .32s cubic-bezier(.4,0,.9,.6) both;animation:dockOut .32s cubic-bezier(.4,0,.9,.6) both}
 .dock.in{-webkit-animation:dockIn .55s cubic-bezier(.2,1.1,.3,1) both;animation:dockIn .55s cubic-bezier(.2,1.1,.3,1) both}
 .veil{-webkit-animation:fadeIn .25s both;animation:fadeIn .25s both}
 .u.playing .eq i{-webkit-animation:eqb .9s ease-in-out infinite;animation:eqb .9s ease-in-out infinite}
@@ -518,7 +521,7 @@ search:"Unit raqami yoki mavzu…",fAll:"Hammasi",fReady:"Audio bor",fGo:"Davom 
 g0:"Boshlanish",gu:"{a}–{b} unit",note0:"Audiolar tez orada qo‘shiladi. Skriptlarni hozirdan o‘qish mumkin.",noteSome:"Ba’zi unitlarning audiosi hali qo‘shilmagan. Ularning skriptini o‘qish mumkin.",
 empty:"Hech narsa topilmadi.",emptyGo:"Hali boshlangan audio yo‘q.",soon:"Tez orada",done:"Tinglangan",ready:"Audio bor",
 ctaStart:"Tinglashni boshlash",ctaListen:"Tinglash: ",ctaGo:"Davom etish: ",ctaNone:"Audiolar tez orada",listen:"Tinglash",pause:"To‘xtatish",play:"Ijro etish",
-tip:"Maslahat: avval skriptsiz tinglang, keyin matn bilan tekshiring.",tipLive:"Gapni bossangiz, audio o‘sha joydan boshlanadi. Eshitilayotgan gap ajratib ko‘rsatiladi.",lockT:"Skript hozircha yopiq",lockA:"Avval audioni oxirigacha tinglang. Shundan so‘ng matn shu yerda ochiladi.",lockN:"Bu unit audiosi hali tayyor emas. Audio qo‘shilib, uni tinglab bo‘lganingizdan keyin skript ochiladi.",lockS:"Audio o‘tkazib yuborilgan joylar bilan tinglandi. Skriptni ochish uchun uni to‘liq tinglang.",loadingScript:"Skript yuklanmoqda…",
+tip:"Maslahat: avval skriptsiz tinglang, keyin matn bilan tekshiring.",tipLive:"Gapni bossangiz, audio o‘sha joydan boshlanadi. Eshitilayotgan gap ajratib ko‘rsatiladi.",lockT:"Skript hozircha yopiq",lockA:"Avval audioni oxirigacha tinglang. Shundan so‘ng matn shu yerda ochiladi.",lockN:"Bu unit audiosi hali tayyor emas. Audio qo‘shilib, uni tinglab bo‘lganingizdan keyin skript ochiladi.",closeP:"Pleerni yopish",lockS:"Audio o‘tkazib yuborilgan joylar bilan tinglandi. Skriptni ochish uchun uni to‘liq tinglang.",loadingScript:"Skript yuklanmoqda…",
 loading:"Yuklanmoqda…",err:"Audio yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.",back:"10 soniya orqaga",fwd:"10 soniya oldinga",speed:"Tezlik",seek:"Audio joyi",smaller:"Kichikroq matn",bigger:"Kattaroq matn",close:"Yopish",
 scriptOf:"{u} skripti",dark:"Qorong‘i rejim",light:"Yorug‘ rejim",searchL:"Unit qidirish"},
 ru:{h1a:"Слушайте, понимайте,",h1b:"говорите.",lead:"Аудио и скрипты к заданиям listening из учебника. Выберите юнит, послушайте, затем проверьте себя по скрипту.",
@@ -528,7 +531,7 @@ search:"Номер юнита или тема…",fAll:"Все",fReady:"Есть
 g0:"Начало",gu:"Юниты {a}–{b}",note0:"Аудио скоро появятся. Скрипты уже можно читать.",noteSome:"Для некоторых юнитов аудио ещё нет. Их скрипты можно читать.",
 empty:"Ничего не найдено.",emptyGo:"Вы ещё не начали ни одно аудио.",soon:"Скоро",done:"Прослушано",ready:"Есть аудио",
 ctaStart:"Начать слушать",ctaListen:"Слушать: ",ctaGo:"Продолжить: ",ctaNone:"Аудио скоро",listen:"Слушать",pause:"Пауза",play:"Воспроизвести",
-tip:"Совет: сначала слушайте без скрипта, затем проверьте себя по тексту.",tipLive:"Нажмите на предложение — аудио начнётся с этого места. Звучащее предложение подсвечивается.",lockT:"Скрипт пока закрыт",lockA:"Сначала прослушайте аудио до конца. После этого текст откроется здесь.",lockN:"Аудио к этому юниту ещё не готово. Скрипт откроется, когда аудио будет добавлено и вы его прослушаете.",lockS:"Аудио прослушано с пропусками. Чтобы открыть скрипт, прослушайте его полностью.",loadingScript:"Скрипт загружается…",
+tip:"Совет: сначала слушайте без скрипта, затем проверьте себя по тексту.",tipLive:"Нажмите на предложение — аудио начнётся с этого места. Звучащее предложение подсвечивается.",lockT:"Скрипт пока закрыт",lockA:"Сначала прослушайте аудио до конца. После этого текст откроется здесь.",lockN:"Аудио к этому юниту ещё не готово. Скрипт откроется, когда аудио будет добавлено и вы его прослушаете.",closeP:"Закрыть плеер",lockS:"Аудио прослушано с пропусками. Чтобы открыть скрипт, прослушайте его полностью.",loadingScript:"Скрипт загружается…",
 loading:"Загрузка…",err:"Аудио не загрузилось. Проверьте интернет и попробуйте снова.",back:"Назад на 10 секунд",fwd:"Вперёд на 10 секунд",speed:"Скорость",seek:"Позиция аудио",smaller:"Мельче",bigger:"Крупнее",close:"Закрыть",
 scriptOf:"Скрипт: {u}",dark:"Тёмная тема",light:"Светлая тема",searchL:"Поиск юнита"},
 en:{h1a:"Listen, understand,",h1b:"speak.",lead:"Audio and audioscripts for the listening tasks in the coursebook. Choose a unit, listen, then check yourself with the script.",
@@ -538,7 +541,7 @@ search:"Unit number or topic…",fAll:"All",fReady:"With audio",fGo:"In progress
 g0:"Start",gu:"Units {a}–{b}",note0:"Audio is coming soon. You can already read the scripts.",noteSome:"Some units don’t have audio yet. You can read their scripts.",
 empty:"Nothing found.",emptyGo:"You haven’t started any audio yet.",soon:"Coming soon",done:"Listened",ready:"Audio",
 ctaStart:"Start listening",ctaListen:"Listen: ",ctaGo:"Continue: ",ctaNone:"Audio coming soon",listen:"Listen",pause:"Pause",play:"Play",
-tip:"Tip: listen without the script first, then check yourself with the text.",tipLive:"Tap a sentence to play from there. The sentence you hear is highlighted.",lockT:"Script locked for now",lockA:"Listen to the audio all the way through first. The text will open here afterwards.",lockN:"The audio for this unit is not ready yet. The script opens once the audio is added and you have listened to it.",lockS:"Parts of the audio were skipped. Listen to the whole recording to unlock the script.",loadingScript:"Loading the script…",
+tip:"Tip: listen without the script first, then check yourself with the text.",tipLive:"Tap a sentence to play from there. The sentence you hear is highlighted.",lockT:"Script locked for now",lockA:"Listen to the audio all the way through first. The text will open here afterwards.",lockN:"The audio for this unit is not ready yet. The script opens once the audio is added and you have listened to it.",closeP:"Close player",lockS:"Parts of the audio were skipped. Listen to the whole recording to unlock the script.",loadingScript:"Loading the script…",
 loading:"Loading…",err:"The audio didn’t load. Check your internet and try again.",back:"Back 10 seconds",fwd:"Forward 10 seconds",speed:"Speed",seek:"Audio position",smaller:"Smaller text",bigger:"Larger text",close:"Close",
 scriptOf:"{u} script",dark:"Dark mode",light:"Light mode",searchL:"Search units"}};
 var lang=sget("lang");if(!L[lang])lang="uz";
@@ -627,6 +630,10 @@ function setIcon(){var p=!au.paused;$("ppI").setAttribute("d",p?"M7 5h4v14H7zM13
   var cd=$("unit-card-"+cur);if(cd){cd.className=cd.className.replace(" playing","")+(p?" playing":"")}
   $("sPlay").textContent=(openS===cur&&p)?T("pause"):T("listen")}
 function tryPlay(){var p=au.play();if(p&&p.catch)p.catch(function(){})}
+function closePlayer(){if(cur<0)return;if(au.currentTime&&!au.ended)sset("pos"+cur,au.currentTime);au.pause();setIcon();cur=-1;render();
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  if("mediaSession" in navigator){try{navigator.mediaSession.metadata=null}catch(e){}}
+  var d=$("dock");if(calm()){d.hidden=true;return}d.className="dock pad out";setTimeout(function(){if(cur<0)d.hidden=true},330)}
 function toggle(){if(cur<0)return;if(au.paused)tryPlay();else au.pause()}
 function select(i,autoplay){
   var a=AUDIO[i];if(!a)return;
@@ -705,6 +712,7 @@ $("groups").addEventListener("click",function(e){var t=e.target;
 $("cta").onclick=function(){var t=nextTarget();if(t>=0)select(t,true)};
 $("howB").onclick=function(){var h=$("how");if(h.scrollIntoView)h.scrollIntoView({behavior:"smooth",block:"center"})};
 $("pp").onclick=toggle;
+$("pClose").onclick=closePlayer;
 function back(){au.currentTime=Math.max(0,au.currentTime-10)}
 function fwd(){if(isFinite(au.duration))au.currentTime=Math.min(au.duration,au.currentTime+10)}
 $("back").onclick=back;$("fwd").onclick=fwd;
