@@ -463,6 +463,7 @@ html:not(.lite) .steps li:nth-child(3){-webkit-animation-delay:.44s;animation-de
 (function(){
 /* Audio files: add an entry when a recording is uploaded, e.g. 5:{f:"audio/unit05.mp3",d:142} */
 var AUDIO={
+0:{f:"audio/intro.mp3",d:85.9},
 1:{f:"audio/unit01.mp3",d:55.5}
 };
 
@@ -658,6 +659,7 @@ function select(i,autoplay){
 
 /* script sheet: sentences follow the audio */
 var TIMES={
+0:[0.2,8.73,21.17,29.42,40.83,45.87,55.37,71.15,79.68],
 1:[0.15,11.4,14.86,24.74,32.75,39.87,48.21]
 }; /* exact start time (seconds) of each sentence, added for a unit once its audio is in */
 var sentIdx=-1,userScroll=0;
