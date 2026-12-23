@@ -157,7 +157,7 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
       <p class="lead" data-i="lead">Kitobdagi listening mashqlari uchun audiolar va skriptlar. Unitni tanlang, tinglang, keyin skript bilan o‘zingizni tekshiring.</p>
       <div class="kpis">
         <div class="kpi"><b>37</b><span data-i="k1">Introduction + 36 unit</span></div>
-        <div class="kpi"><b id="readyN">0</b><span data-i="k2">audio tayyor</span></div>
+        <div class="kpi"><b id="readyN">37</b><span data-i="k2">audio tayyor</span></div>
         <div class="kpi"><b>37</b><span data-i="k3">skript</span></div>
       </div>
       <div class="acts">
@@ -167,10 +167,10 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
     </div>
     <div class="dev lg" aria-hidden="true">
       <div class="dhead"><div class="cover"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H5v-1a7 7 0 0 1 14 0v1h-2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1a3 3 0 0 0 3-3v-6a9 9 0 0 0-9-9z"/></svg></div>
-        <div><b id="vT">Unit 7 · Project Management</b><span id="vS">Leading an International Software Project</span></div></div>
+        <div><b id="vT">Introduction · Independence Day</b><span id="vS">Independence Day in Tashkent</span></div></div>
       <div class="wave" id="wave"></div>
       <div class="dbar"><i></i></div>
-      <div class="dtime"><span>1:24</span><span>3:42</span></div>
+      <div class="dtime"><span id="vA">0:32</span><span id="vD">1:25</span></div>
       <div class="dlines lg"><b data-i="script">Skript</b><span id="vL">…</span></div>
     </div>
   </div>
@@ -660,6 +660,7 @@ function render(animate){
 function nextTarget(){for(var i=0;i<U.length;i++)if(inProg(i))return i;for(i=0;i<ids.length;i++)if(!isDone(ids[i]))return ids[i];return ids.length?ids[0]:-1}
 function hero(){var t=nextTarget(),c=$("cta"),v=t<0?7:t;
   $("vT").textContent=U[v][0]+" · "+U[v][1];$("vS").textContent=U[v][2]||"Listening";
+  if(AUDIO[v]){$("vA").textContent=fmt(AUDIO[v].d*.38);$("vD").textContent=fmt(AUDIO[v].d)}
   var first=(S[v]&&S[v][0])||"",cut=first.split(" ").slice(0,22).join(" ");
   var w=cut.split(" ");$("vL").innerHTML=esc(w.slice(0,6).join(" "))+' <mark>'+esc(w.slice(6,12).join(" "))+'</mark> '+esc(w.slice(12).join(" "))+"…";
   if(t<0){c.setAttribute("aria-disabled","true");$("ctaT").textContent=T("ctaNone");return}
